@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Train Ticket Booking - India</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f2f6fc;
+    }
+
+    header {
+      background: #800000;
+      color: #fff;
+      padding: 1rem;
+      text-align: center;
+    }
+
+    .container {
+      max-width: 950px;
+      margin: 2rem auto;
+      background: #fff;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .train-card {
+      display: flex;
+      align-items: center;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      margin-bottom: 1.5rem;
+      overflow: hidden;
+    }
+
+    .train-card img {
+      width: 220px;
+      height: 150px;
+      object-fit: cover;
+    }
+
+    .train-info {
+      padding: 1rem;
+      flex: 1;
+    }
+
+    .train-info h2 {
+      margin: 0;
+      color: #800000;
+    }
+
+    .train-info p {
+      margin: 0.3rem 0;
+      color: #333;
+    }
+
+    form {
+      margin-top: 1rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: bold;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 0.6rem;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+
+    button {
+      grid-column: span 2;
+      padding: 0.8rem;
+      background: #800000;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #a60000;
+    }
+
+    .success-message {
+      margin-top: 1rem;
+      padding: 1rem;
+      background: #e6ffed;
+      border: 1px solid #00a152;
+      border-radius: 6px;
+      color: #006633;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Train Ticket Booking - India</h1>
+  </header>
+
+  <div class="container">
+    <label for="trainSelect"><strong>Select Train:</strong></label>
+    <select id="trainSelect">
+      <option value="rajdhani">Rajdhani Express</option>
+      <option value="shatabdi">Shatabdi Express</option>
+      <option value="duronto">Duronto Express</option>
+      <option value="garibrath">Garib Rath Express</option>
+      <option value="tejas">Tejas Express</option>
+    </select>
+
+    <div class="train-card" id="trainCard">
+      <img id="trainImage" src="https://upload.wikimedia.org/wikipedia/commons/7/70/12423_Dibrugarh-New_Delhi_Rajdhani_Express.jpg" alt="Train Image">
+      <div class="train-info">
+        <h2 id="trainName">Rajdhani Express</h2>
+        <p><strong>Departure:</strong> New Delhi (04:30 PM)</p>
+        <p><strong>Arrival:</strong> Mumbai Central (08:35 AM)</p>
+        <p><strong>Price:</strong> ₹2,500 per passenger</p>
+      </div>
+    </div>
+
+    <form id="bookingForm">
+      <div>
+        <label for="name">Full Name</label>
+        <input type="text" id="name" required>
+      </div>
+      <div>
+        <label for="email">Email</label>
+        <input type="email" id="email" required>
+      </div>
+      <div>
+        <label for="pickup">Pickup Station</label>
+        <select id="pickup" required>
+          <option value="New Delhi">New Delhi</option>
+          <option value="Kanpur">Kanpur</option>
+          <option value="Lucknow">Lucknow</option>
+        </select>
+      </div>
+      <div>
+        <label for="destination">Destination</label>
+        <select id="destination" required>
+          <option value="Mumbai Central">Mumbai Central</option>
+          <option value="Surat">Surat</option>
+          <option value="Vadodara">Vadodara</option>
+        </select>
+      </div>
+      <div>
+        <label for="passengers">No. of Passengers</label>
+        <input type="number" id="passengers" min="1" value="1" required>
+      </div>
+      <div>
+        <label for="date">Travel Date</label>
+        <input type="date" id="date" required>
+      </div>
+      <button type="submit">Book Ticket</button>
+    </form>
+
+    <div class="success-message" id="successMessage">
+      ✅ Your ticket has been booked successfully!
+    </div>
+  </div>
+
+  <script>
+    const trains = {
+      rajdhani: {
+        name: "Rajdhani Express",
+        departure: "New Delhi (04:30 PM)",
+        arrival: "Mumbai Central (08:35 AM)",
+        price: "₹2,500 per passenger",
+        img: "https://upload.wikimedia.org/wikipedia/commons/7/70/12423_Dibrugarh-New_Delhi_Rajdhani_Express.jpg"
+      },
+      shatabdi: {
+        name: "Shatabdi Express",
+        departure: "Chennai (06:00 AM)",
+        arrival: "Mysuru (10:30 AM)",
+        price: "₹800 per passenger",
+        img: "https://upload.wikimedia.org/wikipedia/commons/4/47/Shatabdi_Express.jpg"
+      },
+      duronto: {
+        name: "Duronto Express",
+        departure: "Sealdah (08:00 PM)",
+        arrival: "Puri (06:30 AM)",
+        price: "₹1,200 per passenger",
+        img: "https://upload.wikimedia.org/wikipedia/commons/2/20/Duronto_Express.jpg"
+      },
+      garibrath: {
+        name: "Garib Rath Express",
+        departure: "Delhi (03:00 PM)",
+        arrival: "Jammu Tawi (05:30 AM)",
+        price: "₹600 per passenger",
+        img: "https://upload.wikimedia.org/wikipedia/commons/0/0a/Garib_Rath_Express.jpg"
+      },
+      tejas: {
+        name: "Tejas Express",
+        departure: "Mumbai (05:00 AM)",
+        arrival: "Goa (01:30 PM)",
+        price: "₹1,400 per passenger",
+        img: "https://upload.wikimedia.org/wikipedia/commons/1/1e/Tejas_Express.jpg"
+      }
+    };
+
+    const trainSelect = document.getElementById("trainSelect");
+    const trainName = document.getElementById("trainName");
+    const trainImage = document.getElementById("trainImage");
+    const trainCard = document.getElementById("trainCard");
+
+    trainSelect.addEventListener("change", () => {
+      const selected = trains[trainSelect.value];
+      trainName.textContent = selected.name;
+      trainCard.querySelectorAll("p")[0].innerHTML = `<strong>Departure:</strong> ${selected.departure}`;
+      trainCard.querySelectorAll("p")[1].innerHTML = `<strong>Arrival:</strong> ${selected.arrival}`;
+      trainCard.querySelectorAll("p")[2].innerHTML = `<strong>Price:</strong> ${selected.price}`;
+      trainImage.src = selected.img;
+    });
+
+    document.getElementById("bookingForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      document.getElementById("successMessage").style.display = "block";
+    });
+  </script>
+</body>
+</html>
